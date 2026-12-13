@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
-import { profile } from "../lib/data";
-import { ArrowUp, ArrowUpRight, Telegram, WhatsApp } from "./icons";
+import { contacts } from "../lib/data";
+import { ArrowUp, ArrowUpRight, ContactIcon, Phone } from "./icons";
 import { EASE, MaskLines, Reveal } from "./reveal";
 import { scrollToTarget } from "./smooth-scroll";
 
@@ -21,11 +21,14 @@ export function Contact() {
   const slateY = useTransform(scrollYProgress, [0, 1], [160, 0]);
   const bigX = useTransform(scrollYProgress, [0.4, 1], ["12%", "0%"]);
 
-  const copyWhatsApp = async () => {
+  const phone = contacts.find((c) => c.kind === "phone")!;
+  const socials = contacts.filter((c) => c.kind !== "phone");
+
+  const copyNumber = async () => {
     try {
-      await navigator.clipboard.writeText(`@${profile.whatsapp}`);
+      await navigator.clipboard.writeText(phone.handle);
     } catch {
-      /* clipboard can be blocked; the handle is on screen anyway */
+      /* clipboard can be blocked; the number is on screen anyway */
     }
     setToast(true);
     setTimeout(() => setToast(false), 2200);
@@ -37,7 +40,7 @@ export function Contact() {
       <motion.div className="blob blob-slate" style={{ y: slateY }} aria-hidden />
 
       <div className="container">
-        <Reveal className="eyebrow gold contact-eyebrow">04 — Thank you</Reveal>
+        <Reveal className="eyebrow gold contact-eyebrow">05 — Thank you</Reveal>
         <MaskLines className="display" lines={["Let's create", <span key="s" className="gold">something great</span>]} />
 
         <Reveal delay={0.25}>
@@ -50,50 +53,60 @@ export function Contact() {
           </p>
         </Reveal>
 
-        <div className="contact-cards">
-          <motion.a
-            href={`https://t.me/${profile.telegram}`}
-            target="_blank"
-            rel="noreferrer"
-            className="contact-card"
-            onPointerMove={track}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: EASE }}
-          >
-            <span className="ic">
-              <Telegram size={24} />
-            </span>
-            <span>
-              <small>Telegram</small>
-              <strong>@{profile.telegram}</strong>
-            </span>
-            <span className="go">
-              Message <ArrowUpRight size={14} />
-            </span>
-          </motion.a>
+        <motion.div
+          className="contact-phone"
+          onPointerMove={track}
+          initial={{ opacity: 0, y: 40, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: EASE }}
+        >
+          <span className="contact-phone-ring" aria-hidden>
+            <Phone size={26} />
+          </span>
+          <span className="contact-phone-text">
+            <small>{phone.label}</small>
+            <a href={phone.href} className="contact-phone-number">
+              {phone.handle.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3")}
+            </a>
+          </span>
+          <span className="contact-phone-actions">
+            <a href={phone.href} className="btn btn-gold">
+              <Phone size={16} /> Call now
+            </a>
+            <button type="button" className="btn btn-ghost" onClick={copyNumber}>
+              Copy number
+            </button>
+          </span>
+        </motion.div>
 
-          <motion.button
-            type="button"
-            className="contact-card"
-            onPointerMove={track}
-            onClick={copyWhatsApp}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-            aria-label={`WhatsApp @${profile.whatsapp} — copy handle`}
-          >
-            <span className="ic">
-              <WhatsApp size={24} />
-            </span>
-            <span style={{ textAlign: "left" }}>
-              <small>WhatsApp</small>
-              <strong>@{profile.whatsapp}</strong>
-            </span>
-            <span className="go">Copy</span>
-          </motion.button>
+        <div className="contact-cards">
+          {socials.map((c, i) => (
+            <motion.a
+              key={c.kind}
+              href={c.href}
+              target="_blank"
+              rel="noreferrer"
+              className={`contact-card is-${c.kind}`}
+              onPointerMove={track}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.08 * i, ease: EASE }}
+              aria-label={`${c.label} ${c.handle}`}
+            >
+              <span className="ic">
+                <ContactIcon kind={c.kind} size={24} />
+              </span>
+              <span>
+                <small>{c.label}</small>
+                <strong>{c.handle}</strong>
+              </span>
+              <span className="go">
+                <span className="go-label">{c.action}</span> <ArrowUpRight size={14} />
+              </span>
+            </motion.a>
+          ))}
         </div>
 
         <Reveal delay={0.2}>
@@ -133,7 +146,7 @@ export function Contact() {
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 30, x: "-50%" }}
           >
-            WhatsApp handle @{profile.whatsapp} copied
+            Number {phone.handle} copied
           </motion.div>
         )}
       </AnimatePresence>

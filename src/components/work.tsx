@@ -95,7 +95,8 @@ export function Work() {
             <motion.button
               key={work.n}
               type="button"
-              className="work-card"
+              className={`work-card${work.wide ? " is-wide" : ""}`}
+              style={work.wide ? ({ ["--r" as string]: work.image.width / work.image.height } as React.CSSProperties) : undefined}
               data-cursor="View"
               onClick={() => show(i)}
               initial={{ opacity: 0, y: 80, rotate: i % 2 ? 3 : -3 }}
@@ -109,7 +110,7 @@ export function Work() {
                 <Image
                   src={work.image}
                   alt={`${work.title} — ${work.kind}`}
-                  sizes="(max-width: 860px) 70vw, 380px"
+                  sizes={work.wide ? "(max-width: 860px) 92vw, 900px" : "(max-width: 860px) 70vw, 380px"}
                   style={work.crop ? { objectPosition: work.crop.position } : undefined}
                   placeholder="blur"
                   quality={90}
@@ -171,7 +172,7 @@ export function Work() {
             <button className="round-btn lightbox-close" aria-label="Close" onClick={() => setOpen(null)}>
               <Close size={20} />
             </button>
-            <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <div className={`lightbox-inner${w.wide ? " is-wide" : ""}`} onClick={(e) => e.stopPropagation()}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={w.n}
@@ -185,7 +186,7 @@ export function Work() {
                   <Image
                     src={w.image}
                     alt={`${w.title} — ${w.kind}`}
-                    sizes="(max-width: 860px) 90vw, 600px"
+                    sizes={w.wide ? "(max-width: 860px) 92vw, 1300px" : "(max-width: 860px) 90vw, 600px"}
                     quality={90}
                     style={w.crop ? { objectPosition: w.crop.position } : undefined}
                   />
@@ -203,8 +204,8 @@ export function Work() {
                 </span>
                 <h3>{w.title}</h3>
                 <p>
-                  Bold layout, strong typography and color built for social media and print — designed to stop the
-                  scroll and get the message across at a glance.
+                  {w.blurb ??
+                    "Bold layout, strong typography and color built for social media and print — designed to stop the scroll and get the message across at a glance."}
                 </p>
                 <div className="lightbox-nav">
                   <button

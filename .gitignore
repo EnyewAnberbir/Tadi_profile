@@ -16,3 +16,6 @@ next-env.d.ts
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# raw design exports (optimised copies live in src/assets)
+Tadi Profile/

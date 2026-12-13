@@ -83,3 +83,27 @@ export const Star = ({ size }: P) => (
     <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
   </svg>
 );
+export const Instagram = ({ size }: P) => (
+  <svg {...base(size)}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+  </svg>
+);
+export const TikTok = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+    <path d="M14 3c.4 2.8 2.3 4.6 5 4.8" />
+  </svg>
+);
+export const Phone = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+  </svg>
+);
+
+const contactIcons = { phone: Phone, telegram: Telegram, whatsapp: WhatsApp, instagram: Instagram, tiktok: TikTok };
+export const ContactIcon = ({ kind, size }: P & { kind: keyof typeof contactIcons }) => {
+  const Icon = contactIcons[kind];
+  return <Icon size={size} />;
+};

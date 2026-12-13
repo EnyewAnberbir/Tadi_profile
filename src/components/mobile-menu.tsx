@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
-import { nav, profile } from "../lib/data";
-import { ArrowUpRight, Star, Telegram, WhatsApp } from "./icons";
+import { contacts, nav } from "../lib/data";
+import { ArrowUpRight, ContactIcon, Star } from "./icons";
 import { EASE } from "./reveal";
 
 const ORIGIN = "calc(100% - 3rem) 2.6rem";
@@ -113,12 +113,18 @@ export function MobileMenu({ active, go }: Props) {
       >
         <span className="mm-foot-title">Let&apos;s create something great</span>
         <div className="mm-chips">
-          <a className="mm-chip" href={`https://t.me/${profile.telegram}`} target="_blank" rel="noreferrer">
-            <Telegram size={18} /> @{profile.telegram}
-          </a>
-          <span className="mm-chip">
-            <WhatsApp size={18} /> @{profile.whatsapp}
-          </span>
+          {contacts.map((c) => (
+            <a
+              key={c.kind}
+              className="mm-chip"
+              href={c.href}
+              target={c.kind === "phone" ? undefined : "_blank"}
+              rel="noreferrer"
+              aria-label={`${c.label} ${c.handle}`}
+            >
+              <ContactIcon kind={c.kind} size={18} /> {c.kind === "phone" ? c.handle : c.label}
+            </a>
+          ))}
         </div>
       </motion.div>
 

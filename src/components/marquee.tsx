@@ -18,7 +18,17 @@ const wrap = (min: number, max: number, v: number) => {
 };
 
 /** An endless band of words that speeds up, and turns around, with the scroll. */
-export function Marquee({ words, speed = 3, alt = false }: { words: string[]; speed?: number; alt?: boolean }) {
+export function Marquee({
+  words,
+  speed = 3,
+  alt = false,
+  className,
+}: {
+  words: string[];
+  speed?: number;
+  alt?: boolean;
+  className?: string;
+}) {
   const base = useMotionValue(0);
   const { scrollY } = useScroll();
   const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
@@ -37,7 +47,7 @@ export function Marquee({ words, speed = 3, alt = false }: { words: string[]; sp
 
   // Four copies: the track loops after a quarter of its width.
   return (
-    <div className={`marquee${alt ? " alt" : ""}`} aria-hidden>
+    <div className={`marquee${alt ? " alt" : ""}${className ? ` ${className}` : ""}`} aria-hidden>
       <motion.div className="marquee-track" style={{ x }}>
         {[0, 1, 2, 3].map((k) => (
           <div className="marquee-item" key={k}>
